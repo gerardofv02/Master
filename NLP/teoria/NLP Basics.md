@@ -63,3 +63,34 @@ Ejemplo:
 ![alt text](image-5.png)
 
 Esto sirve para evaluar cuan importante son la spaablaras que hay en todo mi corpus.
+
+## Stopwords
+
+Uno de los trucos es quitar algunas palabras que funcionen como conectores y no aporten un significado real al texto.
+Por ello estas deberian de eliminarse antes de entrar al modelo:
+
+- Articulos: el, la, los, las, un, una, unos, unas
+- Preposiciones: a, ante, bajo, con, contra, de, desde, en, entre, hacia, hasta, por, según, sin., sobre, tras
+- pronombres: yo, tú, el, ella, nosotros, vosotros, ellos, ellas
+- Conectores y conjunciones: y, e, ni, o, u, pero, aunque, sino, porque, como
+- Adverbios comunes: muy, bien, mal, antes, después, tarde, pronto, aqui, alli, ahora, antes
+- Verbos auxiliares y modales: ser, estar, haber, tener, poder, deber
+
+Estas palarbas suelen filtrarse en el analiss de texto para enfocarse en palabras que aportan significados más específicos y relevantes al contenido que se está aproximando
+
+## FUrther readings
+
+Este tema se puede completar con el algortimos Latent Dirichleet Allocation. ESte algortimo se utiliza para describir colecciones de documentos con palarbas que se generan a partir de una mezcla de temas. Así cada tema se caracterizapor una distribución de palabras (topic modeling)
+
+Un uso habitual es el de clasificar una coleccion de textos no supervisados en diferentes grupos. EL caso de uso es muy similar al visto de TF*IDF + KMEANS (celdas). Sin embargo el enfoque matemático es distinto
+
+## REgular expressions
+
+- Las expresiones regulares  son una secuencia de caracteres que forman un patro de busqueda
+
+- Su utilidad principal es encontrar, extraer o reemplazar información dentro de grandes bloques de texto siguiendo reglas específicas
+
+Ejemplos: ![alt text](image-6.png)
+
+Importante para los regex:
+![alt text](image-7.png)
