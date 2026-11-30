@@ -81,4 +81,111 @@ Cada cabeza de atencion aprende a enfocarse en diferentes partes de la secuencia
 
 # Transformers
 
-Los transformers sonun rip
+Los transformers son un tipo de arquitectura de modelo que se ha vuelto fundamental en el procesamiento del lenguaje narutral (NLP) y en varias otras áreas de la inteligencia artificial
+Se basan en mecanaismos de atencion. Esto les permite ponderar la importancia de diferentes partes de las oraciones de manera dinámica, lo que mejora su capacidad para entenderel contexto y las relaciones entre palabras
+La arquitectura de los transformers se divide principalmente en dos componentes: el encoder y el decoder
+Además es altamente paralelizable, lo que la hace muy eficientepara el entrenamientoen hardware moderno, como las GPUs
+
+Hay arquitecturas que solo tienen encoder, hay otras con solo el decoder y hay otras con ambas. Si tuviesen ambas el encoder se terminaría metiendo enm el decoder
+![alt text](image-35.png)
+
+## encoder
+
+El encoder transformala secuencia de entrada en uina secuencia de representaciones vectoriales
+
+![alt text](image-36.png)
+En el encoder se mete la frase entera y se va entrenando con los embeedinngs
+
+![alt text](image-37.png)
+
+Estas representaciojnes contienen tanto la información original de la entrada comoel contexto adicional recopilado a través del mecanismo de atenciónn
+
+BERT(Bidirectional Encoder Representations from Transformers) solo utiliza encoder (encoder-only)
+
+## decoder
+
+El decoder transforma palabra a palabra, de forma auto-regresiva, la secuenciade entrada en una secuencia de salida>(seq2seq)
+
+![alt text](image-38.png)
+![alt text](image-39.png)
+
+GPT(Generative Pretrained Transformer) solo utiliza decoder (decoder-only)
+
+Primero se mete el start of sentence (sos), no sacas nada y luego le vas  ala siguiente palabra. Se va cargando la informacion de la siguiente, y pasa al final por el softmax y saca la palabra que tiene que sacar del ingles. Por ejemplo de 'me gustan los nachos' a 'I like nachos' Una vez que se haya escrito la primera palabra (tras el buen entrnamiento) ya sabrá casi como tiene que ser la frase. Cuadno se termina, tiene que poner el eos (end of sentence)
+
+## Training
+
+![alt text](image-40.png)
+
+## inferencia
+
+Paso 1:
+![alt text](image-41.png)
+
+Paso 2:
+![alt text](image-42.png) 
+ ua  vez el encoder ya ha procesado eso, no e snecesario que se vuelva a procesar
+
+Paso 3:
+![alt text](image-43.png)
+
+Paso 4: 
+![alt text](image-44.png)
+
+Paso 5: 
+![alt text](image-45.png)
+
+## Transformers
+
+Este tema acaba con la arquitectura de los transformers, que ha tenido un impactomuy grande en deep learning y generative AI. Sin embargo, hay que tener en cuenta que cada modelo entrenadocon esta arquitectura como base, tiene características únicas:
+
+- No todos los modelos usan encoders, o decoders.
+- Las capas pueden variar
+- La parametrizacion podria ser diferente
+- El entrenamientose puede hacer con  diversas técnicas
+- El dataset de entrenamiento es clave para conseguirbuenos resultados
+
+## Bert y GPT
+
+![alt text](image-46.png)
+
+![alt text](image-47.png)
+
+### Masked language model (entrenamiento de BERT)
+
+Masked language model (MLM) es una técnica de entrenamiento que enseña a entender la relacion de palabras individualesdentro del contexto de una frase
+
+- El modelo recibe una oración donde algunas palabnras han sido ocultadas o "enmascaradas". Su unico trabajo es adivinarcuales son esas palabrasbasandose en el contexto de toda la oracion
+- En concreto, se selecciona el 15% delas palabras de un texto,
+    - El 80% se reemplaza or el token especial [MASK]
+    - El 10% se reemplaza por una palabra aleatoria (para que el modelo aprenda a idenntificar errores)
+    - El 10% se deja igual (para que el modelo mantenga una representacion real de la palabra)
+
+La funcion de pérdida de MLM/BERT se calcula solo sobre las palabras enmascaradas
+
+### Next sentence Prediction (entrenamiento de BERT)
+
+Next sentence prediction (NSP) es una ténica de entrenamiento que enseña a entender la relaciópn lógica entre dos oraciones completas
+
+- El modelo recibe dos oraciones A y B concatenadas, unas veces la segunda frase sí se correspondecon la primera frase y otrras veces no. Su único trabajo es adivinar cuálesson esas vecesson verdaderamente consecutivas
+- En concreto:
+    - EN el 50% de los casos: La oración B es la que realmente seguía a la A
+    - EN el otro 50% de los casos: La oración B es una frase elegida al azarde cualquier otra parte del dataset
+
+La función de pérdida de NSP/VBERT está calculado sobre un clasificador encima del transofmer que clasifica el token CLS
+Finalmente, la funcion de perdida de BERT es la sumade ambas funciones de pérdida
+
+Ejemplo:
+![alt text](image-48.png)
+
+### Casual Language Modeling (entrenamiento GPT)
+
+Casual Lnaguage Modeling (CLM) es un ténica de entrenamientoque enseña a prececir la siguiente palabra lógica de manera unidireccional.
+
+- El modelo recibe las primeras palabras de una frase y aprende a predecir la siguiente palabra
+- Para que las prediccionesnno sean deterministas, el modelo escoge top-k posibles salidas y enruta una de ellas aleatoriamente cada vez. La temperatura de un modelo es un parámetro que permite aumentarlas probabilidades de haber m´ñas posibles predicciones
+- Para que esto funcione con Attention, se aplica un truco matemático en la capa de atención llamado 'Masked attention'':
+    - Cuando el modelo está procesando la palabra 'está', la máscara bloquea físicamentelas palabras que vienen después ('en','la','alfombra'). Fuerzan a cero los pesos de las sigueintes palabras
+    - Esto garantiza que el modelo aprendaa generar textosbbasándose solo en el pasado, imitando cómo hablamoso escribimos los humanos(palabra por palabra)
+
+![alt text](image-49.png)
