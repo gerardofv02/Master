@@ -42,3 +42,19 @@ La clase pipelinees una abstraccion de clases mas complejas dedicadas a cada una
 
 ![alt text](image-55.png)
 ![alt text](image-56.png)
+
+## automodel
+
+La clase automodel y el método from_pretrained permite descargar el modelo pre-entrenado del hub de la misma manera que se hizo con el tokenizer
+
+Existe otra forma de cargaar el modelo emdiante el método from_cvonfig. Sin embnargo, el parámetro de entrada no es el nombre del modelo, sino un objeto de la clase autoconfig que, a su vez, también tiene un método from_pretrained.
+
+La principal ventaja es que podemos explorar y personalizar la configuración del modelo
+
+## Model Arquitectures
+
+Existen numerosas arquitecturas de modelos en los Transformers, cada una dedicada a una tarea específica
+
+AutoModel solo extrae hasta los hidden states (features), si también queremos las cabeceras (head), necesitamos otro tipo de clase mas especifica para cada tarea
+
+![alt text](image-57.png)
